@@ -11,8 +11,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Restore Gradle files
-        run: cp -rf .platform/gradle-backup/* .
+      - name: Restore Gradle files & sync dependencies
+        run: |
+          cp -rf .platform/gradle-backup/* .
+          cat << 'EOF' >> app/build.gradle.kts
+
+          dependencies {
+              implementation("androidx.work:work-runtime-ktx:2.10.2")
+              implementation("io.github.peerless2012:ass:0.5.1")
+              implementation("io.github.peerless2012:ass-kt:0.5.1")
+              implementation("com.google.mlkit:translate:17.0.3")
+              implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+              implementation("androidx.media3:media3-exoplayer:1.8.0")
+              implementation("androidx.media3:media3-exoplayer-hls:1.8.0")
+              implementation("androidx.media3:media3-transformer:1.8.0")
+              implementation("androidx.media3:media3-ui:1.8.0")
+              implementation("androidx.media3:media3-effect:1.8.0")
+              implementation("com.google.ai.edge.litert:litert:2.3.2")
+              implementation("com.google.ai.edge.litert:litert-npu-runtime-qualcomm:2.3.2")
+              implementation("com.google.ai.edge.litert:litert-npu-runtime-mediatek:2.3.2")
+              implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.3.2")
+              implementation("com.qualcomm.qti:qnn-runtime:2.51.0")
+              implementation("com.google.ai.edge.litertlm:litertlm-android:0.19.0")
+          }
+          EOF
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
