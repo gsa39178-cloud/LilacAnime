@@ -14,6 +14,7 @@ jobs:
       - name: Restore Gradle files & sync dependencies
         run: |
           cp -rf .platform/gradle-backup/* .
+          sed -i 's/kotlin = "2.1.0"/kotlin = "2.4.0"/' gradle/libs.versions.toml
           cat << 'EOF' >> app/build.gradle.kts
 
           dependencies {
